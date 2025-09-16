@@ -1,0 +1,39 @@
+# To-do list
+
+
+- [ ] Introduction
+    - [ ] C'est quoi le legacy ?
+    - [ ] Etat d'esprit pour bosser avec du legacy
+    - [ ] (types de legacy : code retors, couplage important ; à quelle typologie appartient Gilded Rose ?)
+    - [x] Présenter le kata et créditer Emily Bache pour le kata
+- [ ] Live-coding
+  - [ ] Configurer les live-templates
+    - [ ] ~~bri => "Aged Brie"~~
+    - [ ] ~~bak => "Backstage passes to a TAFKAL80ETC concert"~~
+    - [ ] ~~sul => "Sulfuras, Hand of Ragnaros"~~
+    - [ ] ~~eli => "Elixir of the Mongoose"~~
+    - [ ] ~~<string>.nei => new Item(<string>, 10, 25)~~
+    - [ ] raccourcis d'assertions
+    - [ ] partager la config des live-templates
+  - [ ] Configuration color-blind
+- [ ] Golden master
+  - [x] ~~Construction des données de test~~
+  - [ ] Approches
+      - [x] ~~Bourrine~~
+      - [x] ~~Parallel run~~
+      - [ ] Approvals
+  - [ ] Robustesse du filet de sécurité
+      - [ ] Couverture de code
+          - [ ] Principes
+          - [ ] Limites
+      - [ ] Mutation testing
+          - [ ] Principes de fonctionnement
+          - [ ] Mise en oeuvre sur Gilded Rose
+- [x] ~~Refactoring~~
+    - [x] A~~pproche classique~~
+    - [x] ~~Approche ludique~~
+- [x] ~~Tests orientés domaine~~
+    - [x] ~~Example mapping~~
+    - [x] ~~Construction d'un DSL de test~~
+- [ ] Conclusion/ouverture
+- [ ] Jeux concours (exemplaires du bouquin à gagner) ?
