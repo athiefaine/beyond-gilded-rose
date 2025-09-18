@@ -21,7 +21,7 @@
   - [ ] Approches
       - [x] ~~Bourrine~~
       - [x] ~~Parallel run~~
-      - [ ] Approvals
+      - [x] ~~Approvals~~
   - [ ] Robustesse du filet de sécurité
       - [ ] Couverture de code
           - [ ] Principes
