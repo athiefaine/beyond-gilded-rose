@@ -11,7 +11,7 @@ public class GildedRoseApprovalTest {
             new Item("Aged Brie", 10, 25),
             new Item("Backstage passes to a TAFKAL80ETC concert", 15, 25),
             new Item("Sulfuras, Hand of Ragnaros", -10, 25),
-            new Item("Ring of Cannot-Repfroduce", 10, 25),
+            new Item("Ring of Cannot-Reproduce", 10, 25),
     };
 
 
