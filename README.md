@@ -1,5 +1,8 @@
 # beyond-gilded-rose
 
+## Synopsis
+
+[Workshop synopsis](docs/synopsis.md)
 
 ## Building test data
 

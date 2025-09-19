@@ -1,6 +1,7 @@
 # To-do list
 
 
+- [ ] Préparer le plan déroulé
 - [ ] Introduction
     - [ ] C'est quoi le legacy ?
     - [ ] Etat d'esprit pour bosser avec du legacy
@@ -28,12 +29,14 @@
           - [ ] Limites
       - [ ] Mutation testing
           - [ ] Principes de fonctionnement
-          - [ ] Mise en oeuvre sur Gilded Rose
+          - [ ] Mise en oeuvre sur Gilded Rose : trouver les cas qui illustrent les limites de couverture
 - [x] ~~Refactoring~~
     - [x] A~~pproche classique~~
     - [x] ~~Approche ludique~~
 - [x] ~~Tests orientés domaine~~
     - [x] ~~Example mapping~~
     - [x] ~~Construction d'un DSL de test~~
+- [ ] Formules de maths
+  - [ ] Vérifier les bornes
 - [ ] Conclusion/ouverture
 - [ ] Jeux concours (exemplaires du bouquin à gagner) ?
