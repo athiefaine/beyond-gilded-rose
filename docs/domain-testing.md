@@ -290,14 +290,14 @@ $$
 \begin{aligned}
 q_t &= \text{quality at day } t,\\
 s_t &= \text{sellIn at day } t, \quad s_t = s_0 - t,\\
-\operatorname{clamp}(x;a,b) &= \min\{b,\max\{a,x\}\}.
+{clamp}(x;a,b) &= \min\{b,\max\{a,x\}\}.
 \end{aligned}
 $$
 
 ### General formula
 
 $$
-q_{t+1} = \operatorname{clamp}\big(q_t + d_t;\;0,\;50\big),
+q_{t+1} = {clamp}\big(q_t + d_t;\;0,\;50\big),
 $$
 
 ### Specialization by Item
@@ -307,7 +307,7 @@ $$
 $$
 d_t =
 \begin{cases}
--1 & \text{if } s_t \ge 0,\\[4pt]
+-1 & \text{if } s_t \ge 0,\\
 -2 & \text{if } s_t < 0.
 \end{cases}
 $$
@@ -317,7 +317,7 @@ $$
 $$
 d_t =
 \begin{cases}
-+1 & \text{if } s_t \ge 0,\\[4pt]
++1 & \text{if } s_t \ge 0,\\
 +2 & \text{if } s_t < 0.
 \end{cases}
 $$
@@ -327,9 +327,9 @@ $$
 $$
 d_t =
 \begin{cases}
-+1 & \text{if } s_t > 10,\\[4pt]
-+2 & \text{if } 6 \le s_t \le 10,\\[4pt]
-+3 & \text{if } 1 \le s_t \le 5,\\[4pt]
++1 & \text{if } s_t > 10,\\
++2 & \text{if } 6 \le s_t \le 10,\\
++3 & \text{if } 1 \le s_t \le 5,\\
 -q_t & \text{if } s_t \le 0.
 \end{cases}
 $$
@@ -345,7 +345,7 @@ $$
 $$
 d_t =
 \begin{cases}
--2 & \text{if } s_t \ge 0,\\[4pt]
+-2 & \text{if } s_t \ge 0,\\
 -4 & \text{if } s_t < 0.
 \end{cases}
 $$
