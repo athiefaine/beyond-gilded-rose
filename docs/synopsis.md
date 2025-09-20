@@ -132,7 +132,51 @@ Cf [approval testing](approvals.md).
 
 ### Et le mutation testing
 
-//TODO
+Le mutation testing se base sur l'idée que
+
+> Good tests shall fail
+
+Avec lui, impossible de s'en sortir avec des tests couvrants mais avec des assertions laxistes (ou pire encore, sans assertions).
+
+Principe du mutation testing :
+- modifier des lignes dans le code de production
+- dans ce cas les tests doivent échouer
+- si ils passent quand même on parle de mutant survivant qui peut traduire
+  - un défaut dans les assertions
+  - des lignes de code de production dont l'utilité peut être mise en doute
+
+//TODO: est-ce qu'on pourrait parler de mutation testing juste après la construction du jeu de données (mais avant les assertions) : dans ce cas le code est couvert mais contient plein de mutants.
+
+On peut ajouter la configuration suivante pour indiquer :
+- la ou les classes qui doivent être couvertes
+- les tests pour lesquels on vérifie la couverture adéquate
+
+```xml
+            <plugin>
+                <groupId>org.pitest</groupId>
+                <artifactId>pitest-maven</artifactId>
+                <version>${pitest.plugin.version}</version>
+                <configuration>
+                    <targetClasses>
+                        <param>com.gildedrose.GildedRose</param>
+                    </targetClasses>
+                    <targetTests>
+                        <param>com.gildedrose.GildedRoseApprovalTest</param>
+                    </targetTests>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-junit5-plugin</artifactId>
+                        <version>${pitest.plugin.junit5.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+```
+
+La partie `<dependencies>` permet d'indiquer à Pitest que le moteur de test est JUnit 5.
+
+//TODO : trouver un trou illustatif dans la couverture
 
 ## Refactoring
 
