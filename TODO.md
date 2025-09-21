@@ -19,16 +19,16 @@
   - [ ] Configuration color-blind
 - [ ] Golden master
   - [x] ~~Construction des données de test~~
-  - [ ] Approches
+  - [x] ~~Approches~~
       - [x] ~~Bourrine~~
       - [x] ~~Parallel run~~
       - [x] ~~Approvals~~
   - [ ] Robustesse du filet de sécurité
-      - [ ] Couverture de code
-          - [ ] Principes
-          - [ ] Limites
+      - [x] ~~Couverture de code~~
+          - [x] ~~Principes~~
+          - [x] ~~Limites~~
       - [ ] Mutation testing
-          - [ ] Principes de fonctionnement
+          - [x] ~~Principes de fonctionnement~~
           - [ ] Mise en oeuvre sur Gilded Rose : trouver les cas qui illustrent les limites de couverture
 - [x] ~~Refactoring~~
     - [x] A~~pproche classique~~

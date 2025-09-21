@@ -76,8 +76,11 @@
                         <param>com.gildedrose.GildedRose</param>
                     </targetClasses>
                     <targetTests>
-                        <param>com.gildedrose.GildedRoseApprovalTest</param>
+                        <param>com.gildedrose.GildedRoseWithDataBabyStepsTest</param>
                     </targetTests>
+                    <features>
+                        <feature>+export</feature>
+                    </features>
                 </configuration>
                 <dependencies>
                     <dependency>

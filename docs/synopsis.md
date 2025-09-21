@@ -121,16 +121,21 @@ Limites de l'approche :
   - dans l'absolu, oui, mais ce serait chronophage et archi-pénible
     - pour la blague, lancer un vote "faire en **brute force** ou trouver une autre approche ?"
 
-### Approche parallel-run
+#### Enter mutation testing
 
-Cf [article Gilded Rose partie 1)(https://www.arolla.fr/man-versus-legacy-gilded-rose-premiere-partie/).
+Lançons le mutation testing pour montrer que bien que la couverture est complète, le code contient encore des mutations.
 
-### Approche approval-testing
+Ceci vient montrer la limite de l'approche avec assertions seulement à la fin :
+- on ne teste l'état qu'à l'issue des 20 jours
+- si lors du refactoring, on entraîne des régressions qui s'annulent au final sur l'ensemble des jours, on ne le verra pas
+- est-ce qu'on peut tester l'état à chaque jour ?
+    - dans l'absolu, oui, mais ce serait chronophage et archi-pénible
+        - pour la blague, lancer un vote "faire en **brute force** ou trouver une autre approche ?"
 
-Cf [approval testing](approvals.md).
+Ici le mutation testing est venu modifier le code de façon à ce qu'on obtienne le résultat souhaité à la fin.
 
 
-### Et le mutation testing
+---
 
 Le mutation testing se base sur l'idée que
 
@@ -142,10 +147,8 @@ Principe du mutation testing :
 - modifier des lignes dans le code de production
 - dans ce cas les tests doivent échouer
 - si ils passent quand même on parle de mutant survivant qui peut traduire
-  - un défaut dans les assertions
-  - des lignes de code de production dont l'utilité peut être mise en doute
-
-//TODO: est-ce qu'on pourrait parler de mutation testing juste après la construction du jeu de données (mais avant les assertions) : dans ce cas le code est couvert mais contient plein de mutants.
+    - un défaut dans les assertions
+    - des lignes de code de production dont l'utilité peut être mise en doute
 
 On peut ajouter la configuration suivante pour indiquer :
 - la ou les classes qui doivent être couvertes
@@ -176,7 +179,38 @@ On peut ajouter la configuration suivante pour indiquer :
 
 La partie `<dependencies>` permet d'indiquer à Pitest que le moteur de test est JUnit 5.
 
-//TODO : trouver un trou illustatif dans la couverture
+
+#### Exemple de mutation survivante
+
+Dans la configuration on peut activer le mode export:
+
+```xml
+                <configuration>
+                    ...
+                    <features>
+                        <feature>+export</feature>
+                    </features>
+                </configuration>
+```
+
+Le lancement de `pitest:mutationCoverage` génère un répertoire `target/pit-reports/export`.
+
+On y trouve le bytecode des classes mutantes générées.
+
+Par exemple si on choisit le mutant 24, on verra que la condition sur la ligne 43 a été inversée.
+
+### Approche parallel-run
+
+Cf [article Gilded Rose partie 1)(https://www.arolla.fr/man-versus-legacy-gilded-rose-premiere-partie/).
+
+### Approche approval-testing
+
+Cf [approval testing](approvals.md).
+
+
+### Et le mutation testing
+
+Si on relance le mutation testing après le approval testing (ou le parallel run testing), on constate qu'aucune mutation ne survit.
 
 ## Refactoring
 

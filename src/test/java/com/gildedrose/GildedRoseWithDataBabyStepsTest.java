@@ -1,5 +1,6 @@
 package com.gildedrose;
 
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class GildedRoseWithDataBabyStepsTest {
@@ -19,5 +20,8 @@ public class GildedRoseWithDataBabyStepsTest {
         for (int day=0; day<20;day++) {
             gildedRose.updateQuality();
         }
+
+        Assertions.assertThat(items).extracting("quality")
+                .containsExactly(50, 0, 25, 0);
     }
 }
