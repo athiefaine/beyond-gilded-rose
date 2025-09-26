@@ -36,6 +36,10 @@ A présenter :
   - Christophe Thibaut : "C'est un code pas écrit par moi et que de toute façon j'aurais pas fait comme ça"
 - on va montrer que ça peut être fun (même si ce n'est pas toujours facile)
 - on évite de partir en courant et de paniquer
+- en cas d'échec sur le ractoring les conséquences peuvent être dramatiques
+  - impression de désamorcer une bombe
+  - horde d'utilisateurs furieux (cf. Hotel Transylvania)
+  - souffle chaud du chef des traders dans la nuque
 - codeur du grenier / David Goodenough ?
 - on garde la tête froide
 - on rassemble les connaissances qu'on peut trouver
@@ -48,6 +52,10 @@ A présenter :
     - ce quelque chose produit-il un résultat observable (sortie standard ?)
 
 ## Filet de sécurité / harnais de test
+
+Le danger est présent
+- si tu veux faire  une via ferrata ou de l'alpinisme, tu ne pars pas sans ton baudrier et tes mousquetons
+- legacy c'est pareil donc on va préparer le terrain pour travailler en sécurité
 
 On vérifie l'existence de test et leur robustesse (qualité des assertions). 
 
@@ -110,16 +118,12 @@ Challenger le public : pourquoi on fait comme ça ?
 - les valeurs réelles retournées nous importent peu, ce qui importe c'est qu'il fonctionne toujours à la fin
   - de façon identique, iso-prod
   - mais iso-bug également (les bugs font partie du business, les utilisateurs s'en sont accommodé, les corriger présentes le risque d'introduire des changements cassants)
-- c'est l'essence de l'approche golden master : capturer ce que ça fait pour être capable de le vérifier, sans nécessairement comprendre ce que ça fait
+- c'est l'essence de l'approche golden master : **capturer ce que ça fait pour être capable de le vérifier et de le rejouer**, sans nécessairement comprendre ce que ça fait
   - pour le moment c'est inutile et contre-productif de gaspiller de la charge mentale et cognitive sur la compréhension
-    - anecdote sur les gens qui passent des heures en dojo à essayer de modéliser le code sur papier avant de se lancer, en vain
+    - anecdote sur les gens qui passent des heures en dojo à essayer de modéliser le code sur papier avant de se lancer, en vain (à part gagner un bon mal de crane)
 
 Limites de l'approche :
-- on ne teste l'état qu'à l'issue des 20 jours
-- si lors du refactoring, on entraîne des régressions qui s'annulent au final sur l'ensemble des jours, on ne le verra pas
-- est-ce qu'on peut tester l'état à chaque jour ?
-  - dans l'absolu, oui, mais ce serait chronophage et archi-pénible
-    - pour la blague, lancer un vote "faire en **brute force** ou trouver une autre approche ?"
+- cf Mutation Testing
 
 #### Enter mutation testing
 
@@ -145,7 +149,7 @@ Avec lui, impossible de s'en sortir avec des tests couvrants mais avec des asser
 
 Principe du mutation testing :
 - modifier des lignes dans le code de production
-- dans ce cas les tests doivent échouer
+- dans ce cas les tests doivent échouer (au moins 1)
 - si ils passent quand même on parle de mutant survivant qui peut traduire
     - un défaut dans les assertions
     - des lignes de code de production dont l'utilité peut être mise en doute
@@ -223,6 +227,8 @@ Tout est décrit dans [article Gilded Rose partie 2](https://www.arolla.fr/man-v
 ## Aspect documentaire
 
 Le golden master c'est bien, mais l'aspect documentaire des tests automatiques se retrouve mis de côté.
+
+Le golden master peut limiter un redesign, il vaut mieux des tests qui décrivent le comportement métier.
 
 On peut faire mieux que ça sachant que le golden master n'est en réalité qu'un échaffaudage, il a vocation à partir à la poubelle.
 
