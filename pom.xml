@@ -11,11 +11,11 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>21</java.version>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
 
-        <junit.jupiter.version>5.13.4</junit.jupiter.version>
+        <junit.jupiter.version>5.11.3</junit.jupiter.version>
         <assertj.version>3.27.4</assertj.version>
         <pitest.version>0.24</pitest.version>
 
